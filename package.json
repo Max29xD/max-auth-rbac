@@ -1,6 +1,17 @@
 {
 	"name": "max-auth-rbac",
-	"version": "0.1.0",
+	"version": "0.1.1",
+	"description": "Classic, dynamic RBAC for Better Auth: multi-role memberships, runtime-editable resource:action permissions and per-role exclusions. Single-tenant, no external server.",
+	"keywords": [
+		"better-auth",
+		"rbac",
+		"auth",
+		"authorization",
+		"permissions",
+		"roles",
+		"plugin",
+		"typescript"
+	],
 	"license": "MIT",
 	"author": {
 		"name": "Max",

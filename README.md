@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="max-auth-rbac: RBAC dinámico para Better Auth. Los roles cashier y kardex se combinan en permisos efectivos, con exclusiones por rol." />
+  <img src="https://raw.githubusercontent.com/Max29xD/max-auth-rbac/main/assets/readme/hero.svg" width="100%" alt="max-auth-rbac: RBAC dinámico para Better Auth. Los roles cashier y kardex se combinan en permisos efectivos, con exclusiones por rol." />
 </p>
 
 <p align="center">
@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/Max29xD/max-auth-rbac/stargazers"><img src="https://shieldcn.dev/github/stars/Max29xD/max-auth-rbac.svg?variant=secondary&size=sm" alt="Estrellas en GitHub" /></a>
   <a href="https://github.com/Max29xD/max-auth-rbac/blob/main/LICENSE"><img src="https://shieldcn.dev/github/license/Max29xD/max-auth-rbac.svg?variant=secondary&size=sm" alt="Licencia MIT" /></a>
-  <img src="https://shieldcn.dev/badge/max-auth-rbac-0.1.0-8b5cf6.svg?variant=secondary&size=sm" alt="Versión 0.1.0" />
+  <img src="https://shieldcn.dev/badge/max-auth-rbac-0.1.1-8b5cf6.svg?variant=secondary&size=sm" alt="Versión 0.1.1" />
   <img src="https://shieldcn.dev/badge/Integration_Tests-15_passing-22c55e.svg?variant=secondary&size=sm" alt="15 tests de integración pasando" />
   <img src="https://shieldcn.dev/badge/Better_Auth-1.7-18181b.svg?logo=betterauth&variant=secondary&size=sm" alt="Better Auth 1.7" />
   <img src="https://shieldcn.dev/badge/TypeScript-typed-3178c6.svg?logo=typescript&variant=secondary&size=sm" alt="TypeScript tipado" />
@@ -91,7 +91,7 @@ El **catálogo lo inyecta cada app consumidora** — este paquete no conoce recu
 - **Excepciones por usuario y rol.** `setRoleExclusions` quita permisos heredados para un usuario en un rol concreto — otro rol puede seguir otorgándolos. Al quitar la membresía se borran sus excepciones.
 
 <p align="center">
-  <img src="./assets/readme/flow.svg" width="100%" alt="Un usuario tiene los roles cashier y kardex; su unión es sale:create y kardex:view. Las exclusiones de rol quitan un par. La petición se permite solo si el permiso está en el catálogo y otorgado." />
+  <img src="https://raw.githubusercontent.com/Max29xD/max-auth-rbac/main/assets/readme/flow.svg" width="100%" alt="Un usuario tiene los roles cashier y kardex; su unión es sale:create y kardex:view. Las exclusiones de rol quitan un par. La petición se permite solo si el permiso está en el catálogo y otorgado." />
 </p>
 
 ## Schema y seeding
