@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="380" viewBox="0 0 1200 380"
+     role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">Cómo se resuelve un permiso en tiempo de petición</title>
+  <desc id="flow-desc">Un usuario tiene los roles cashier y kardex. La unión de sus permisos es sale:create y kardex:view. Las exclusiones de rol quitan un permiso a un usuario en un solo rol. La petición se permite solo si el permiso está en el catálogo y otorgado.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="380" rx="24" fill="#0b0913"/>
+  <rect x="1" y="1" width="1198" height="378" rx="23" fill="none" stroke="#241f33" stroke-width="1.5"/>
+
+  <g id="heading" transform="translate(56 0)">
+    <text x="0" y="64" class="sans" font-size="38" font-weight="700" fill="#f5f2fc">Cómo se resuelve un permiso</text>
+    <text x="0" y="98" class="sans" font-size="19" fill="#a59fba">Cada chequeo corre contra tu base de datos en la petición.</text>
+  </g>
+
+  <g id="flow">
+    <!-- Usuario -->
+    <g id="step-user">
+      <rect x="56" y="128" width="206" height="196" rx="14" fill="#15121f" stroke="#2a2438" stroke-width="1.5"/>
+      <text x="76" y="160" class="mono" font-size="16" letter-spacing="1.4" fill="#8d86a3">USUARIO</text>
+      <text x="76" y="194" class="sans" font-size="24" font-weight="600" fill="#f5f2fc">Ana</text>
+      <text x="76" y="222" class="mono" font-size="15" fill="#8d86a3">userRole</text>
+
+      <rect x="76" y="236" width="104" height="34" rx="9" fill="#1c1829" stroke="#393251" stroke-width="1.5"/>
+      <text x="128" y="259" text-anchor="middle" class="mono" font-size="17" fill="#d9d3ea">cashier</text>
+
+      <rect x="76" y="276" width="96" height="34" rx="9" fill="#1c1829" stroke="#393251" stroke-width="1.5"/>
+      <text x="124" y="299" text-anchor="middle" class="mono" font-size="17" fill="#d9d3ea">kardex</text>
+    </g>
+
+    <path d="M262 226 H298" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+    <path d="M292 218 L302 226 L292 234" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Roles -->
+    <g id="step-roles">
+      <rect x="306" y="128" width="234" height="196" rx="14" fill="#15121f" stroke="#2a2438" stroke-width="1.5"/>
+      <text x="326" y="160" class="mono" font-size="16" letter-spacing="1.4" fill="#8d86a3">ROLES</text>
+
+      <rect x="326" y="178" width="194" height="40" rx="9" fill="#1c1829" stroke="#393251" stroke-width="1.5"/>
+      <text x="340" y="204" class="mono" font-size="18" fill="#f5f2fc">cashier</text>
+      <circle cx="498" cy="198" r="5" fill="#6ee7b7"/>
+
+      <rect x="326" y="230" width="194" height="40" rx="9" fill="#1c1829" stroke="#393251" stroke-width="1.5"/>
+      <text x="340" y="256" class="mono" font-size="18" fill="#f5f2fc">kardex</text>
+      <circle cx="498" cy="250" r="5" fill="#a78bfa"/>
+
+      <text x="326" y="300" class="sans" font-size="17" fill="#8d86a3">un rol, muchos usuarios</text>
+    </g>
+
+    <path d="M540 226 H576" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+    <path d="M570 218 L580 226 L570 234" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Permisos efectivos -->
+    <g id="step-union">
+      <rect x="584" y="128" width="250" height="196" rx="14" fill="#15121f" stroke="#4c3b7a" stroke-width="1.5"/>
+      <text x="604" y="160" class="mono" font-size="16" letter-spacing="1.4" fill="#a78bfa">EFECTIVOS</text>
+
+      <rect x="604" y="176" width="140" height="34" rx="9" fill="#1c1829" stroke="#393251" stroke-width="1.5"/>
+      <text x="618" y="199" class="mono" font-size="17" fill="#f5f2fc">sale:create</text>
+
+      <rect x="604" y="220" width="140" height="34" rx="9" fill="#1c1829" stroke="#393251" stroke-width="1.5"/>
+      <text x="618" y="243" class="mono" font-size="17" fill="#f5f2fc">kardex:view</text>
+
+      <text x="604" y="286" class="mono" font-size="15" fill="#fda4af">− roleExclusion</text>
+      <text x="604" y="308" class="sans" font-size="16" fill="#8d86a3">quita un solo par</text>
+    </g>
+
+    <path d="M834 226 H866" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+    <path d="M860 218 L870 226 L860 234" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Chequeo -->
+    <g id="step-check">
+      <rect x="874" y="128" width="270" height="196" rx="14" fill="#15121f" stroke="#2a2438" stroke-width="1.5"/>
+      <text x="894" y="160" class="mono" font-size="16" letter-spacing="1.4" fill="#8d86a3">CHEQUEO</text>
+      <text x="894" y="190" class="sans" font-size="21" font-weight="600" fill="#f5f2fc">¿En catálogo y</text>
+      <text x="894" y="214" class="sans" font-size="21" font-weight="600" fill="#f5f2fc">otorgado?</text>
+
+      <rect x="894" y="230" width="116" height="38" rx="9" fill="#14352b" stroke="#1f6b52" stroke-width="1.5"/>
+      <text x="952" y="256" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#6ee7b7">PERMITIR</text>
+
+      <rect x="1022" y="230" width="102" height="38" rx="9" fill="#331a22" stroke="#6b2c3c" stroke-width="1.5"/>
+      <text x="1073" y="256" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#fda4af">NEGAR</text>
+
+      <text x="894" y="300" class="sans" font-size="17" fill="#8d86a3">validado en el servidor</text>
+    </g>
+  </g>
+</svg>

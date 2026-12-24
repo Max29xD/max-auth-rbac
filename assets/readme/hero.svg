@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="384" viewBox="0 0 1200 384"
+     role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">max-auth-rbac — RBAC dinámico para Better Auth</title>
+  <desc id="hero-desc">Plugin de Better Auth para RBAC clásico y dinámico. Dos roles, cashier con sale:create y kardex con kardex:view, se combinan en permisos efectivos; una exclusión puede quitar un permiso de un usuario en un rol.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="384" rx="24" fill="#0b0913"/>
+  <rect x="1" y="1" width="1198" height="382" rx="23" fill="none" stroke="#241f33" stroke-width="1.5"/>
+
+  <g id="title-block" transform="translate(56 0)">
+    <text x="0" y="68" class="mono" font-size="18" font-weight="700" letter-spacing="2" fill="#a78bfa">PLUGIN DE BETTER AUTH</text>
+    <text x="290" y="68" class="mono" font-size="18" letter-spacing="2" fill="#8d86a3">·  UN SOLO TENANT</text>
+
+    <text x="0" y="148" class="sans" font-size="62" font-weight="800" letter-spacing="-1" fill="#f5f2fc">max-auth-rbac</text>
+
+    <text x="0" y="202" class="sans" font-size="26" font-weight="600" fill="#e9e5f7">RBAC dinámico para Better Auth.</text>
+    <text x="0" y="236" class="sans" font-size="21" fill="#a59fba">Edita los permisos de cada rol en runtime — sin redeploy.</text>
+
+    <g id="features" transform="translate(0 270)">
+      <rect x="0" y="0" width="120" height="38" rx="10" fill="#15121f" stroke="#2e2940" stroke-width="1.5"/>
+      <text x="60" y="25" text-anchor="middle" class="mono" font-size="18" fill="#cfc8e4">multi-rol</text>
+
+      <rect x="132" y="0" width="232" height="38" rx="10" fill="#15121f" stroke="#2e2940" stroke-width="1.5"/>
+      <text x="248" y="25" text-anchor="middle" class="mono" font-size="18" fill="#cfc8e4">switches en runtime</text>
+
+      <rect x="376" y="0" width="160" height="38" rx="10" fill="#15121f" stroke="#2e2940" stroke-width="1.5"/>
+      <text x="456" y="25" text-anchor="middle" class="mono" font-size="18" fill="#cfc8e4">exclusiones</text>
+    </g>
+
+    <text x="0" y="350" class="mono" font-size="16" fill="#7f7996">BETTER AUTH 1.7 · ZOD 4 · TYPESCRIPT</text>
+  </g>
+
+  <g id="project-proof">
+    <!-- Rol: cashier -->
+    <g id="role-cashier">
+      <rect x="726" y="52" width="208" height="118" rx="14" fill="#15121f" stroke="#2a2438" stroke-width="1.5"/>
+      <text x="746" y="80" class="mono" font-size="16" letter-spacing="1.4" fill="#8d86a3">ROL</text>
+      <text x="746" y="110" class="sans" font-size="24" font-weight="600" fill="#f5f2fc">cashier</text>
+      <rect x="746" y="128" width="26" height="16" rx="8" fill="#1f4d3d"/>
+      <circle cx="764" cy="136" r="5" fill="#6ee7b7"/>
+      <text x="782" y="142" class="mono" font-size="18" fill="#d9d3ea">sale:create</text>
+    </g>
+
+    <!-- Rol: kardex -->
+    <g id="role-kardex">
+      <rect x="948" y="52" width="212" height="118" rx="14" fill="#15121f" stroke="#2a2438" stroke-width="1.5"/>
+      <text x="968" y="80" class="mono" font-size="16" letter-spacing="1.4" fill="#8d86a3">ROL</text>
+      <text x="968" y="110" class="sans" font-size="24" font-weight="600" fill="#f5f2fc">kardex</text>
+      <rect x="968" y="128" width="26" height="16" rx="8" fill="#3b2f63"/>
+      <circle cx="986" cy="136" r="5" fill="#a78bfa"/>
+      <text x="1004" y="142" class="mono" font-size="18" fill="#d9d3ea">kardex:view</text>
+    </g>
+
+    <!-- Conectores hacia la unión -->
+    <path d="M830 170 V194 H926 V204" fill="none" stroke="#4c4368" stroke-width="2"/>
+    <path d="M1054 170 V194 H966 V204" fill="none" stroke="#4c4368" stroke-width="2"/>
+
+    <!-- Permisos efectivos -->
+    <g id="effective">
+      <rect x="726" y="196" width="434" height="132" rx="14" fill="#15121f" stroke="#4c3b7a" stroke-width="1.5"/>
+      <text x="746" y="226" class="mono" font-size="16" letter-spacing="1.4" fill="#a78bfa">PERMISOS EFECTIVOS</text>
+      <text x="1140" y="226" text-anchor="end" class="mono" font-size="15" fill="#8d86a3">unión de roles</text>
+
+      <rect x="746" y="240" width="142" height="36" rx="9" fill="#1c1829" stroke="#393251" stroke-width="1.5"/>
+      <text x="760" y="264" class="mono" font-size="18" fill="#f5f2fc">sale:create</text>
+
+      <rect x="900" y="240" width="142" height="36" rx="9" fill="#1c1829" stroke="#393251" stroke-width="1.5"/>
+      <text x="914" y="264" class="mono" font-size="18" fill="#f5f2fc">kardex:view</text>
+
+      <text x="746" y="308" class="sans" font-size="18" fill="#8d86a3">Una exclusión quita un permiso por rol.</text>
+    </g>
+  </g>
+</svg>
