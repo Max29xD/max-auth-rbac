@@ -1,0 +1,45 @@
+{
+	"name": "max-auth-rbac",
+	"version": "0.1.0",
+	"license": "MIT",
+	"module": "./dist/plugin.js",
+	"main": "./dist/plugin.js",
+	"types": "./dist/plugin.d.ts",
+	"type": "module",
+	"files": [
+		"dist"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/plugin.d.ts",
+			"import": "./dist/plugin.js"
+		},
+		"./client": {
+			"types": "./dist/client.d.ts",
+			"import": "./dist/client.js"
+		}
+	},
+	"scripts": {
+		"typecheck": "bunx tsc --noEmit",
+		"test": "bun test",
+		"build": "bun build ./src/plugin.ts ./src/client.ts --outdir ./dist --target node && bunx tsc -p tsconfig.build.json",
+		"check": "biome check . && bunx tsc --noEmit && bunx knip",
+		"prepublishOnly": "bun run build && bun test && bun run check"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"dependencies": {
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.12",
+		"@types/bun": "latest",
+		"better-auth": "^1.7.32",
+		"knip": "^6.58.0",
+		"typescript": "^7.1.2"
+	},
+	"peerDependencies": {
+		"better-auth": "^1.7.0"
+	}
+}
