@@ -2,10 +2,23 @@
 	"name": "max-auth-rbac",
 	"version": "0.1.0",
 	"license": "MIT",
+	"author": {
+		"name": "Max",
+		"url": "https://maxcoding.pages.dev/"
+	},
+	"homepage": "https://maxcoding.pages.dev/",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Max29xD/max-auth-rbac.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Max29xD/max-auth-rbac/issues"
+	},
 	"module": "./dist/plugin.js",
 	"main": "./dist/plugin.js",
 	"types": "./dist/plugin.d.ts",
 	"type": "module",
+	"sideEffects": false,
 	"files": [
 		"dist"
 	],
@@ -22,7 +35,7 @@
 	"scripts": {
 		"typecheck": "bunx tsc --noEmit",
 		"test": "bun test",
-		"build": "bun build ./src/plugin.ts ./src/client.ts --outdir ./dist --target node && bunx tsc -p tsconfig.build.json",
+		"build": "bun build ./src/plugin.ts ./src/client.ts --outdir ./dist --target node --packages=external && bunx tsc -p tsconfig.build.json",
 		"check": "biome check . && bunx tsc --noEmit && bunx knip",
 		"prepublishOnly": "bun run build && bun test && bun run check"
 	},
@@ -30,6 +43,7 @@
 		"access": "public"
 	},
 	"dependencies": {
+		"better-call": "^1.4.6",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {

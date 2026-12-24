@@ -1,5 +1,4 @@
 {
 	"entry": ["src/plugin.ts", "src/client.ts"],
-	"project": ["src/**/*.ts"],
-	"ignoreDependencies": ["better-auth", "zod"]
+	"project": ["src/**/*.ts"]
 }

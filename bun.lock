@@ -5,6 +5,7 @@
     "": {
       "name": "better-auth-rbac",
       "dependencies": {
+        "better-call": "^1.4.6",
         "zod": "^4.6.7",
       },
       "devDependencies": {
