@@ -21,16 +21,16 @@ Single-tenant por diseño: sin organizaciones, sin SaaS, sin servidor externo. B
 
 15 tests de integración corren contra SQLite en memoria y cubren estos comportamientos:
 
-| Dimensión                  | Qué verifican los tests                                                                 |
-| :------------------------- | :-------------------------------------------------------------------------------------- |
-| **Rol por defecto**        | El rol `cashier` por defecto solo tiene `sale:create`                                   |
-| **Roles custom**           | Un admin crea un rol a medida con permisos granulares                                   |
-| **Validación de catálogo** | Los permisos fuera del catálogo inyectado se rechazan                                   |
-| **Unión multi-rol**        | Un usuario suma dos roles y se aplica la unión de permisos                              |
-| **Permisos denegados**     | Sin `roles:create` un usuario no puede crear roles                                      |
-| **Anti-escalada**          | Un usuario no puede otorgar permisos, ni asignar roles, más allá de los suyos           |
+| Dimensión                  | Qué verifican los tests                                                                                                                          |
+| :------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Rol por defecto**        | El rol `cashier` por defecto solo tiene `sale:create`                                                                                            |
+| **Roles custom**           | Un admin crea un rol a medida con permisos granulares                                                                                            |
+| **Validación de catálogo** | Los permisos fuera del catálogo inyectado se rechazan                                                                                            |
+| **Unión multi-rol**        | Un usuario suma dos roles y se aplica la unión de permisos                                                                                       |
+| **Permisos denegados**     | Sin `roles:create` un usuario no puede crear roles                                                                                               |
+| **Anti-escalada**          | Un usuario no puede otorgar permisos, ni asignar roles, más allá de los suyos                                                                    |
 | **Anti-bloqueo**           | Al último portador de `roles:assignMembers` / `roles:managePermissions` no se le puede quitar; los roles de sistema y en uso no se pueden borrar |
-| **Exclusiones de rol**     | Las excepciones restringen solo dentro de un rol y se restauran al quitarlas            |
+| **Exclusiones de rol**     | Las excepciones restringen solo dentro de un rol y se restauran al quitarlas                                                                     |
 
 ## Instalación y primer uso
 
@@ -116,18 +116,18 @@ Las guardas impiden borrar roles de sistema, borrar roles con miembros y quitarl
 
 Todos bajo `/rbac` y todos los chequeos se validan en el servidor:
 
-| Endpoint                        | Método | Requiere                                 |
-| ------------------------------- | ------ | ---------------------------------------- |
-| `/rbac/list-roles`              | GET    | `roles:view`                             |
-| `/rbac/create-role`             | POST   | `roles:create`                           |
-| `/rbac/update-role-permissions` | POST   | `roles:managePermissions`                |
-| `/rbac/delete-role`             | POST   | `roles:delete`                           |
-| `/rbac/set-user-roles`          | POST   | `roles:assignMembers`                    |
-| `/rbac/list-role-members`       | GET    | `roles:view`                             |
-| `/rbac/set-role-exclusions`     | POST   | `roles:assignMembers`                    |
-| `/rbac/list-role-exclusions`    | GET    | sesión propia / `roles:view` (otros)     |
-| `/rbac/my-permissions`          | GET    | sesión iniciada                          |
-| `/rbac/has-permission`          | POST   | sesión propia / `roles:view` (otros)     |
+| Endpoint                        | Método | Requiere                             |
+| ------------------------------- | ------ | ------------------------------------ |
+| `/rbac/list-roles`              | GET    | `roles:view`                         |
+| `/rbac/create-role`             | POST   | `roles:create`                       |
+| `/rbac/update-role-permissions` | POST   | `roles:managePermissions`            |
+| `/rbac/delete-role`             | POST   | `roles:delete`                       |
+| `/rbac/set-user-roles`          | POST   | `roles:assignMembers`                |
+| `/rbac/list-role-members`       | GET    | `roles:view`                         |
+| `/rbac/set-role-exclusions`     | POST   | `roles:assignMembers`                |
+| `/rbac/list-role-exclusions`    | GET    | sesión propia / `roles:view` (otros) |
+| `/rbac/my-permissions`          | GET    | sesión iniciada                      |
+| `/rbac/has-permission`          | POST   | sesión propia / `roles:view` (otros) |
 
 ## Autor
 
